@@ -1,0 +1,18 @@
+﻿IT3ED03  |  December 2025  |  End semester  |  3 hours  |  60 marks
+Readable question index transcribed from the scanned paper. Each section carries 2, 4 and 6 marks. Choose one alternative in the last question.
+
+1. List the steps in the data analytics methodology (four steps).
+2. Compare supervised and unsupervised learning with examples.
+3. Data quality and privacy issues in mining + role of statistics OR importance of data understanding + strengths and weaknesses of parametric models.
+4. Significance of positive and negative skewness.
+5. Compute skewness for 4, 6, 8, 10, 50. Key: mean 15.6, sample SD 19.36, adjusted sample skewness +2.16.
+6. Leptokurtic, mesokurtic and platykurtic distributions with diagram + missing values and outliers OR explain and plot Anscombe's quartet and justify visualization in preprocessing.
+7. Define factor analysis and its objectives.
+8. Compare orthogonal and oblique rotation.
+9. PCA with standardization, covariance, eigenvalues and selection of components OR need for dimension reduction, dimensionality, overfitting, redundancy and applications of PCA and factor analysis.
+10. Type I and Type II errors with examples.
+11. State null and alternative hypotheses with an example.
+12. Estimation and characteristics of a good estimator OR test mean LED lifetime 25000 hours, n=40, sample mean 24500, s=1200, alpha=.05.
+13. Define the two-sample t-test and state its assumptions.
+14. Discuss assumptions of the z-test for proportions and impact of small samples.
+15. Explain one-way ANOVA, assumptions and when preferred to multiple t-tests OR calculate chi-square for a die rolled 60 times with counts 8,10,9,11,12,10. Key: df=5 and chi-square=1.

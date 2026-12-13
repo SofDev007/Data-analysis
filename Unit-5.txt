@@ -1,0 +1,232 @@
+
+## Slide 1
+Data Analytics
+	                                                				
+Sagar Pandya			                				
+			                			
+
+## Slide 2
+Contents
+Multivariate Statistics: 
+Two-Sample t-Test for difference in Means, 
+Two-Sample Z-Test for Difference in Proportions, 
+Test for Homogeneity of Proportions, 
+Chi-Square Test for Goodness of Fit for Multinomial data, 
+Analysis of Variance.
+2
+
+## Slide 3
+Introduction
+Two-Sample t-Test for Difference in Means
+1. Introduction & Definition
+The Independent Two-Sample t-Test is a parametric inferential statistical test used to determine whether there is a statistically significant difference between the population means of two independent, unrelated groups.
+For instance, as a B.Tech student, you might want to know if there is a real difference in the average processing latency of two database engines (PostgreSQL vs. MongoDB), or if the difference you observe in a small sample of queries is merely due to random chance.
+
+3
+
+## Slide 4
+Introduction
+Why It Is Needed
+In enterprise decision-making, we constantly compare two groups to evaluate the efficacy of a change. We need the Two-Sample t-Test because:
+Averages Alone Lie: Simply comparing the sample averages of two groups is scientifically invalid. For example, if Group A has an average score of 82 and Group B has an average of 79, we cannot immediately declare Group A superior. We must factor in the sample sizes and the variance (spread) of both datasets to prove the difference is mathematically real.
+Small Samples are Prone to Noise: When sample sizes are small ($n < 30$), the Standard Normal $Z$-distribution fails to represent sample errors accurately. The t-test uses the Student's t-distribution, which adjusts its shape based on sample size (Degrees of Freedom) to provide robust, mathematically sound decisions under uncertainty.
+
+4
+
+## Slide 5
+Introduction
+Simple Explanation (Analogy)
+Imagine you are testing two different brands of smartphone batteries (Brand X and Brand Y). You randomly select 15 phones running Brand X and 15 running Brand Y. You record their screen-on times.
+Brand X has an average life of 8.2 hours, and Brand Y has an average of 7.8 hours. Is Brand X truly better?
+If the battery life of all phones in both groups is extremely stable (say, everyone in Brand X gets exactly 8.1 to 8.3 hours, and everyone in Brand Y gets exactly 7.7 to 7.9 hours), then the distributions do not overlap. The 0.4-hour difference is highly significant.
+
+5
+
+## Slide 6
+Introduction
+However, if the battery life fluctuates wildly (some Brand X phones last 5 hours, others last 11 hours; some Brand Y phones last 4 hours, others last 12 hours), the two distributions overlap heavily. The 0.4-hour difference in sample means is likely just random noise.
+The t-test acts as a mathematical referee, calculating the ratio of the "signal" (the difference in averages) to the "noise" (the spread/variance of the data) to make a definitive ruling.
+6
+
+## Slide 7
+Introduction
+However, if the battery life fluctuates wildly (some Brand X phones last 5 hours, others last 11 hours; some Brand Y phones last 4 hours, others last 12 hours), the two distributions overlap heavily. The 0.4-hour difference in sample means is likely just random noise.
+The t-test acts as a mathematical referee, calculating the ratio of the "signal" (the difference in averages) to the "noise" (the spread/variance of the data) to make a definitive ruling.
+7
+
+## Slide 8
+Introduction
+5. Advantages & Limitations
+Advantages:
+Highly robust even with very small sample sizes ($n < 30$).
+Calculates a precise probability score ($p$-value) to evaluate boundary decisions.
+Welch’s modification allows accurate testing even when group sizes and variances are completely unequal.
+Limitations:
+Assumes continuous data (interval or ratio scales).
+Prone to distortion by severe outliers.
+Requires the dependent variable to be approximately normally distributed in both populations.
+8
+
+## Slide 9
+Two-Sample Z-Test for Proportions & Test for Homogeneity
+1. Introduction & Definition
+When the data being analyzed is categorical rather than continuous, we cannot calculate means. Instead, we analyze proportions of success.
+The Two-Sample Z-Test for Difference in Proportions is a parametric test used to determine whether the proportions of a specific categorical outcome (e.g., click-through rates, churn rates, conversion rates) differ significantly between two independent populations.
+The Test for Homogeneity of Proportions extends this concept to three or more independent populations, evaluating whether the probability of success is uniform (homogeneous) across all groups.
+9
+
+## Slide 10
+Two-Sample Z-Test for Proportions & Test for Homogeneity
+2. Why It Is Needed
+In business, marketing, and product design, success is often binary (Success/Failure, Clicked/Not Clicked, Purchased/Returned). We need these tests to:
+Compare Categorical Conversion Rates: For example, did a higher percentage of users click a checkout button under color layout A than layout B?
+Validate Scale Effects: Small sample fluctuations in percentages can be highly misleading. A conversion rate of 5% in a sample of 20 users is very different from a conversion rate of 5% in a sample of 20,000 users. The Z-test scales these percentages against the sample sizes to establish mathematical certainty.
+10
+
+## Slide 11
+Two-Sample Z-Test for Proportions & Test for Homogeneity
+3. Simple Explanation (Analogy)
+Imagine you are a B.Tech university representative. You want to see if the proportion of students passing the Python certification is different between the Information Technology (IT) department and the Computer Science (CS) department.
+In IT, 85 out of 100 students pass ($\hat{p}_1 = 0.85$). In CS, 192 out of 200 students pass ($\hat{p}_2 = 0.96$).
+Clearly, CS has a higher sample pass rate ($96%$ vs. $85%$). But is this 11% difference a real departmental trend, or did CS just happen to have a slightly easier test run this semester?
+By applying a Two-Sample Z-test, we compare the difference in proportions to the standard error of a combined (pooled) estimate of both departments. If the calculated Z-score exceeds the critical threshold (e.g., $\pm 1.96$ for a 95% confidence level), we declare that CS students statistically outperform IT students.
+11
+
+## Slide 12
+Two-Sample Z-Test for Proportions & Test for Homogeneity
+Advantages & Limitations
+Advantages:
+Directly models binary/categorical outcomes without needing continuous measurement.
+Large-sample approximation ($Z$-test) is computationally trivial and highly accurate when $n\hat{p} \ge 10$.
+Chi-Square homogeneity tests allow comparing an unlimited number of groups simultaneously.
+Limitations:
+Requires large samples. If sample sizes are too small (e.g., $n\hat{p} < 5$), the normal approximation fails, and we must switch to Fisher's Exact Test.
+Assumes independent observations (a single user cannot belong to both Checkout design streams).
+12
+
+## Slide 13
+Two-Sample Z-Test for Proportions & Test for Homogeneity
+6. Real-World Applications & Examples
+A/B Testing in Digital Marketing: Comparing click-through rates (CTR) on two different email marketing subject lines.
+Quality Control in Logistics: Comparing the proportion of defective deliveries across three regional distribution centers to identify process failures.
+13
+
+## Slide 14
+Two-Sample Z-Test for Proportions & Test for Homogeneity
+Chi-Square Test for Goodness of Fit
+1. Introduction & Definition
+The Chi-Square ($\chi^2$) Goodness-of-Fit Test is a non-parametric statistical test used to determine whether the observed frequency distribution of a categorical variable matches a predefined theoretical or expected distribution.
+Unlike the t-test or Z-test, which evaluate parameters like means and proportions, the Goodness-of-Fit test evaluates distributional alignment across multiple multinomial categories.
+Null Hypothesis ($H_0$): The observed frequencies fit the expected theoretical distribution perfectly.
+Alternative Hypothesis ($H_1$): The observed frequencies do not fit the expected theoretical distribution.
+14
+
+## Slide 15
+Two-Sample Z-Test for Proportions & Test for Homogeneity
+Why It Is Needed
+Many processes in engineering, computer science, and business generate discrete categorical counts across multiple bins. We need the Goodness-of-Fit test because:
+Summary Percentages Mislead: Simply stating that a distribution looks "close" to expected is not scientifically acceptable. We must prove that deviations in counts are small enough to be attributed to random sampling variation.
+Validates Theoretical Assumptions: For example, when building a randomized slot machine algorithm or a cryptographic key generator, we must mathematically prove that the outcomes are truly uniform and unbiased.
+15
+
+## Slide 16
+Two-Sample Z-Test for Proportions & Test for Homogeneity
+Simple Explanation (Analogy)
+Imagine you are running a gaming platform and want to test if a 6-sided virtual die is fair and unbiased. If the die is fair, each of the 6 faces should appear with equal probability ($1/6 pprox 16.67%$).
+You run a script to roll the die 120 times. If the die were perfectly balanced, you would expect each face to appear exactly 20 times ($120 imes 1/6$). However, your actual test run yields:
+Face 1: 18 times
+Face 2: 24 times
+Face 3: 15 times
+Face 4: 21 times
+Face 5: 25 times
+Face 6: 17 times
+16
+
+## Slide 17
+Two-Sample Z-Test for Proportions & Test for Homogeneity
+Advantages & Limitations
+Advantages:
+Non-parametric; makes no assumptions about the normality of continuous data.
+Extremely versatile; can evaluate any hypothesized categorical distribution (uniform, ratio, custom).
+Simple to calculate and interpret.
+Limitations:
+Highly sensitive to sample size.
+The 5-Rule Constraint: The expected frequency ($E_i$) in every single category must be at least 5 ($E_i \ge 5$). If any expected cell count falls below 5, the Chi-Square approximation becomes highly inaccurate, and adjacent categories must be binned together.
+17
+
+## Slide 18
+Two-Sample Z-Test for Proportions & Test for Homogeneity
+6. Real-World Applications & Examples
+E-Commerce Customer Demographics: Testing whether the distribution of shoppers buying products across different age brackets matches the census target.
+Genetics and Biology: Testing whether the ratio of cross-bred plant characteristics (e.g., flower colors) matches Mendel’s laws of inheritance.
+18
+
+## Slide 19
+Analysis of Variance (ANOVA)
+Analysis of Variance (ANOVA)
+1. Introduction & Definition
+The Analysis of Variance (ANOVA) is a powerful parametric statistical method used to compare the population means of three or more independent, unrelated groups simultaneously.
+While the t-test is limited to comparing exactly two groups, ANOVA allows us to evaluate multiple groups in a single, cohesive test.
+Null Hypothesis ($H_0$): $\mu_1 = \mu_2 = \mu_3 = \dots = \mu_k$ (All group population means are equal).
+Alternative Hypothesis ($H_1$): At least one group mean is statistically different from the others.
+19
+
+## Slide 20
+Analysis of Variance (ANOVA)
+Why It Is Needed
+You might ask: Why can't we just run multiple pairwise t-tests to compare our groups? For example, if we have 4 groups (A, B, C, D), why not test A vs. B, A vs. C, A vs. D, B vs. C, B vs. D, and C vs. D?
+The Familywise Error Rate Inflation: Every time you run a single t-test at a 5% significance level, there is a 5% chance of committing a Type I error (false positive).
+20
+
+## Slide 21
+Analysis of Variance (ANOVA)
+Simple Explanation (Analogy)
+Imagine you are a B.Tech Professor evaluating three different programming study portals (Portal X, Portal Y, and Portal Z). You randomly assign 15 students to use Portal X, 15 to Portal Y, and 15 to Portal Z. After 4 weeks, everyone takes the same exam.
+You want to know if one portal is statistically superior.
+Between-Group Variance (Signal): You calculate the average score of each of the three groups. If the group averages are wildly different (e.g., X = 92, Y = 75, Z = 60), there is a strong "between-group" signal.
+Within-Group Variance (Noise): You calculate the variance of scores inside each group. If students within the same group scored very differently (some got 40, others got 95), there is high "within-group" noise.
+21
+
+## Slide 22
+Analysis of Variance (ANOVA)
+ANOVA calculates the $F$-statistic, which is simply the ratio of the Between-Group variance to the Within-Group variance. If the $F$-score is significantly greater than 1.0, it means the variation between the groups is much larger than the noise inside the groups, proving that the portals are not equally effective.
+22
+
+## Slide 23
+Analysis of Variance (ANOVA)
+Advantages & Limitations
+Advantages:
+Avoids Type I error inflation by evaluating multiple groups in a single step.
+Cleanly separates the true signal (Between-group variation) from the noise (Within-group variation).
+Highly scalable to any number of comparison groups.
+Limitations:
+Parametric; requires the dependent variable to be normally distributed within each group.
+Requires Homogeneity of Variances (Homoscedasticity); the variance inside each group must be approximately equal.
+Omnibus test; it only tells you that a difference exists, but does not identify which specific groups differ, requiring subsequent post-hoc tests.
+23
+
+## Slide 24
+Analysis of Variance (ANOVA)
+6. Real-World Applications & Examples
+Cloud Performance Benchmarking: Comparing transaction latency across multiple database configurations (Oracle, SQL Server, PostgreSQL, MySQL).
+Agriculture and Yield Optimization: Comparing the average crop yields across four different fertilizer treatments.
+24
+
+## Slide 25
+Numerical Questions
+Numerical Questions on All topics
+25
+
+## Slide 26
+26
+Thank You!
+For any query/suggestions pls mail us at 
+sagar.pandya@medicaps.ac.in
+
+
+
+
+
+
+## Slide 27
+

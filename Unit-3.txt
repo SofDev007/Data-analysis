@@ -1,0 +1,1509 @@
+
+## Slide 1
+Data Analytics
+IT3ED03 (3-0-0)
+
+## Slide 2
+Contents
+Dimension Reduction Methods: 
+Data Preparation Issues, 
+Need of Dimension Reduction, 
+Principal Component Analysis- Algorithm and Numerical, 
+Criteria for PCA, 
+Communalities, 
+Minimum Communality Criteria, 
+Factor Analysis, 
+Factor Rotation.
+
+2
+
+## Slide 3
+Introduction
+Data Preparation Issues
+1.1 Introduction
+Before applying any data analytics or machine learning algorithm, the collected data must be prepared properly.
+Real-world data is rarely clean and ready to use. It may contain:
+Too many variables, Missing values
+Duplicate records, Outliers
+Different measurement scales,I rrelevant variables
+Highly correlated variables, Noisy data
+Categorical variables
+Different units of measurement
+3
+
+## Slide 4
+Introduction
+These problems can affect the quality of analysis and the performance of machine learning models.
+Simple Example
+Suppose we want to predict whether a student will pass or fail.
+We collect:
+
+4
+Student
+Age
+Attendance
+Study Hours
+Marks
+Height
+Weight
+Mobile Hours
+Favorite Color
+A
+19
+85%
+4
+72
+170
+65
+2
+Blue
+B
+20
+92%
+6
+85
+165
+58
+1
+Red
+C
+19
+70%
+2
+48
+172
+70
+5
+Green
+
+## Slide 5
+Introduction
+Here, some variables may be useful for predicting performance, while others may not be useful.
+For example:
+Attendance → likely useful
+Study Hours → likely useful
+Previous Marks → likely useful
+Height → probably less relevant
+Favorite Color → probably irrelevant
+This creates the need for data preparation and dimension reduction.
+
+5
+
+## Slide 6
+Introduction
+2. What is a Dimension?
+A dimension refers to a variable or feature in a dataset.
+For example, consider:
+
+
+
+
+Here we have four dimensions:
+Age, Attendance, Study Hours, Marks.
+If a dataset has 100 variables, it is a 100-dimensional dataset.
+
+
+6
+Student
+Age
+Attendance
+Study Hours
+Marks
+A
+19
+85
+4
+72
+B
+20
+92
+6
+85
+C
+19
+70
+2
+48
+
+## Slide 7
+Introduction
+3. What is High-Dimensional Data?
+When a dataset contains a large number of variables/features, it is called high-dimensional data.
+Customer dataset → 10 features
+Medical dataset → 500 features
+Image dataset → thousands of pixel features
+Gene-expression dataset → thousands of gene features
+An image of size: 100 X 100
+Contains: 100 X 100 = 10000 pixels.
+If every pixel is treated as a feature, the image has 10,000 dimensions.
+This creates computational and analytical challenges.
+
+7
+
+## Slide 8
+Introduction
+4. Data Preparation Issues
+Before dimension reduction, we need to deal with several data preparation issues.
+4.1 Missing Values
+Missing values occur when some observations do not contain a value.
+
+
+
+Possible solutions:
+Delete the observation, Replace with mean, Replace with median, Replace with mode, Use predictive methods
+
+
+8
+Student
+Age
+Marks
+Attendance
+A
+19
+75
+85
+B
+20
+NA
+90
+C
+19
+65
+NA
+
+## Slide 9
+Introduction
+4.2 Outliers
+An outlier is an observation that is significantly different from the other observations.
+Example:
+20, 22, 21, 23, 24, 22, 95. Here, 95 is an obvious outlier.
+Outliers can significantly affect:
+Mean
+Variance
+Correlation
+PCA
+Therefore, outliers should be identified and handled appropriately.
+
+9
+
+## Slide 10
+Introduction
+4.3 Different Scales
+Different variables may have very different scales.
+
+
+
+
+Salary has much larger numerical values than age.
+Some dimension reduction techniques, especially PCA, are sensitive to scale. 
+Therefore, we may need:
+Normalization or Standardization before applying dimension reduction.
+
+
+10
+Variable
+Range
+Age
+18–60
+Salary
+₹20,000–₹2,00,000
+Experience
+0–30 years
+
+## Slide 11
+Introduction
+4.4 Different Units
+Variables may be measured in different units.
+Example:
+Height → centimeters
+Weight → kilograms
+Income → rupees
+Age → years
+These variables cannot always be directly compared.
+Data transformation may therefore be required.
+
+11
+
+## Slide 12
+Introduction
+4.5 Categorical Variables
+Some variables are categorical rather than numerical.
+Example:
+
+
+
+Many mathematical algorithms require numerical values.
+Therefore categorical variables may need to be converted into numerical representation using techniques such as:
+Label encoding
+One-hot encoding
+
+
+12
+Gender
+City
+Department
+Male
+Indore
+IT
+Female
+Bhopal
+CSE
+
+## Slide 13
+Introduction
+4.6 Duplicate Data
+Duplicate records occur when the same observation appears more than once.
+4.7 Irrelevant Variables
+Some variables may have little or no relationship with the problem being studied.
+4.8 Highly Correlated Variables
+Sometimes two or more variables contain almost the same information.
+Annual salary
+Monthly salary
+They are strongly related. Keeping both may introduce redundancy.
+
+
+
+13
+
+## Slide 14
+Need for Dimension Reduction
+What is Dimension Reduction?
+Dimension reduction is the process of reducing the number of variables/features in a dataset while retaining as much important information as possible.
+For example:
+Original dataset:
+100 features
+After dimension reduction:
+100  10 features
+The objective is not simply to remove variables randomly.
+Reduce the number of dimensions while preserving important information in the data.
+
+14
+
+## Slide 15
+Need for Dimension Reduction
+Why Do We Need Dimension Reduction?
+6.1 Reduces Computational Complexity
+A dataset with thousands of features requires more:
+Memory
+Processing time
+Computational power
+Reducing dimensions makes algorithms faster.
+Example
+10,000 features  100features
+The model can process the data much more efficiently.
+
+15
+
+## Slide 16
+Need for Dimension Reduction
+6.2 Removes Redundant Information
+Suppose a dataset contains:
+Monthly income
+Annual income
+Yearly salary
+These may contain almost the same information.
+Dimension reduction can help remove such redundancy.
+16
+
+## Slide 17
+Need for Dimension Reduction
+6.3 Reduces Noise
+Some variables contain random or irrelevant information.
+Removing them can improve the quality of analysis.
+Suppose we have 100 features but only 20 contain useful information.
+The remaining 80 may add noise.
+Dimension reduction can help retain the important patterns.
+6.4 Improves Model Performance
+Too many variables can sometimes cause a model to perform poorly on new data.
+This is related to the problem of overfitting.
+A simpler representation can help a model generalize better.
+
+17
+
+## Slide 18
+Need for Dimension Reduction
+6.5 Helps in Data Visualization
+Humans cannot easily visualize data having 10, 50, or 100 dimensions.
+We can reduce the dimensions to:
+2D or 3D and visualize the data.
+For example:
+50 dimensions  2 dimensions 
+Then we can create a scatter plot.
+This is one of the important applications of PCA.
+18
+
+## Slide 19
+Dimension Reduction
+The Curse of Dimensionality
+One of the most important concepts associated with dimension reduction is the Curse of Dimensionality.
+As the number of dimensions increases, the amount of data required to effectively analyze the dataset increases dramatically.
+For example:
+Imagine we divide each variable into 10 possible ranges.
+One Dimension:
+10 regions
+Two Dimensions:
+10 x 10 = 100 regions
+
+
+
+19
+
+## Slide 20
+Dimension Reduction
+Three Dimensions:
+10 x 10 x 10 = 1,000 regions
+Ten Dimensions:
+10^10 = 10,000,000,000 regions
+It becomes increasingly difficult to obtain enough observations to represent all possible combinations.
+This problem is called the: Curse of Dimensionality
+
+20
+
+## Slide 21
+Dimension Reduction
+Two Main Approaches to Dimension Reduction
+There are two broad approaches.
+1. Feature Selection
+Select the most important existing features and remove the others.
+Example:
+Original features:
+X1, X2, X3, X4, X5
+Selected features:
+X1, X3, X5
+The selected variables remain in their original form.
+21
+
+## Slide 22
+Dimension Reduction
+Example: Suppose a student dataset contains:
+Age, Attendance, Study Hours, Mobile Usage, Height, Weight, Marks
+If we find that Attendance, Study Hours and Marks are important for predicting academic performance, we may select these variables and remove the less relevant variables.
+2. Feature Extraction
+Feature Extraction means creating new features by combining or transforming the original features.
+Example: Original features: X1, X2, X3, X4
+After feature extraction: Z1, Z2
+Here, Z1 and Z2 are newly created features that contain important information from the original variables.
+22
+
+## Slide 23
+Dimension Reduction
+Feature Selection vs Feature Extraction:
+
+23
+Feature Selection
+Feature Extraction
+Selects existing variables
+Creates new variables
+Original features remain unchanged
+Original features are transformed
+Easier to interpret
+Sometimes harder to interpret
+Removes irrelevant features
+Combines information from multiple features
+Example: SelectKBest
+Example: PCA
+
+## Slide 24
+Dimension Reduction
+Real-Life Example
+Suppose a hospital has a dataset containing 500 variables for each patient:Age, Weight, Blood pressure, Heart rate, Blood tests, ECG measurements, Different physiological measurements etc.
+Analyzing all 500 variables may be computationally expensive.
+After preprocessing and dimension reduction 500features may be represented using important components while retaining most of the important variation in the data. This makes subsequent analysis and visualization much easier.
+Dimension reduction is a data preprocessing technique used to reduce the number of variables or dimensions in a dataset while preserving the most important information present in the original data.
+24
+
+## Slide 25
+Dimension Reduction
+Why It Is Important / Needed
+Dimension reduction is not merely a data-cleaning luxury; it is a mathematical and computational necessity in modern machine learning pipelines for several key reasons:
+The Curse of Dimensionality: As the number of dimensions increases, the volume of the data space grows exponentially. This causes the available data points to become extremely sparse. In high-dimensional spaces, every data point is highly isolated from every other data point. Because of this sparsity, distance metrics (such as Euclidean distance) lose their contrast and degrade completely—the distance between any two points becomes virtually identical. This makes distance-based algorithms (like K-Means clustering, KNN, and SVM) fail completely.
+25
+
+## Slide 26
+Dimension Reduction
+Redundancy: When we collect hundreds of variables, many of them will measure the same underlying phenomenon. For example, in an e-commerce database, "average session duration," "time spent on product page," and "screen active time" are highly correlated. 
+Keeping all of them introduces redundant information, which inflates the variance of regression coefficients and makes models highly unstable and prone to overfitting.
+Computational Bottlenecks: Training a machine learning model on 500 features requires vastly more CPU, RAM, and time than training on 10 features. Dimension reduction dramatically lowers the computational complexity, saving processing costs and allowing real-time inference.
+
+26
+
+## Slide 27
+Dimension Reduction
+Data Visualization Constraints: Human beings can easily interpret visualizations in one, two, or three dimensions (using 2D scatter plots or 3D coordinate models). We cannot visualize a 50-dimensional space. Reducing dimensions to $2$ or $3$ allows us to visually explore complex data structures and find natural clusters or classes.
+3. Simple Explanation (Analogies)
+To make this concept intuitive, let us look at two simple, everyday analogies:
+The Shadow Analogy (3D to 2D projection): Imagine holding a three-dimensional teacup in front of a white wall and shining a flashlight on it. The light projects a two-dimensional shadow of the teacup onto the flat wall.
+
+27
+
+## Slide 28
+Dimension Reduction
+The teacup exists in a 3D space (high-dimensional).
+The shadow exists in a 2D space (reduced-dimensional).
+Even though the shadow has lost one dimension (depth), you can still instantly recognize it as a teacup. 
+Why? Because the shadow preserved the core shape, contours, and "information" of the original object. 
+However, if you turn the teacup at an awkward angle, its shadow might just look like a flat, uninformative circle. 
+The goal of dimension reduction is to find the perfect angle to project the teacup so that the shadow retains the maximum amount of information.
+28
+
+## Slide 29
+Dimension Reduction
+The Student Report Card Analogy (Data Compression): Imagine a school that tracks 20 different grades for every student: Algebra, Geometry, Calculus, Physics, Chemistry, Biology, English Literature, World History, Art, Music, etc. Reading this list of 20 scores for 500 students is overwhelming.
+To simplify, the school reduces these 20 dimensions into 2 core meta-features: "Analytical Ability" (representing math/science) and "Creative/Humanities Ability" (representing languages/arts).
+By reducing 20 variables to 2 meta-variables, the principal can instantly compare and rank students without getting lost in the details.
+29
+
+## Slide 30
+Dimension Reduction
+Advantages
+Eliminates Redundancy: Combines highly correlated variables into single, independent meta-features.
+Prevents Over fitting: By reducing the feature space, it prevents models from learning noise and memorizing the training data.
+Dramatically Speeds Up Training: Fewer features mean simpler mathematical operations, reducing model training times from hours to seconds.
+Enables Visual Exploration: Compresses multi-dimensional data into 2D or 3D coordinates, allowing direct graphical inspection of clusters.
+30
+
+## Slide 31
+Dimension Reduction
+Limitations
+Information Loss: Compressing data inevitably discards some variance (details). If the compression is too aggressive (e.g., reducing 100 features to 1), critical predictive patterns can be lost.
+Decreased Interpretability: The newly created meta-features (principal components) are linear combinations of the original variables. While they are mathematically powerful, they lose their physical meaning. 
+Sensitivity to Linear Assumptions: Classical methods like PCA assume that the relationships between variables are linear. If the underlying data structure is highly non-linear, linear dimension reduction will fail to capture the true patterns.
+31
+
+## Slide 32
+Principal Component Analysis
+INTRODUCTION: Principal Component Analysis, commonly called PCA, is one of the most widely used techniques for dimension reduction.
+PCA is used when a dataset contains a large number of variables and we want to reduce the number of variables while retaining as much important information as possible.
+PCA converts a large number of original variables into a smaller number of new variables called Principal Components.
+Suppose a dataset has 10 variables:
+X1, X2, X3, X4, X5, X6, X7, X8, X9, X10
+Using PCA, these 10 variables may be converted into: PC1, PC2, PC3
+Instead of analyzing 10 original variables, we can analyze only 3 principal components.
+32
+
+## Slide 33
+Principal Component Analysis
+DEFINITION OF PCA
+Principal Component Analysis is a statistical and dimensionality reduction technique that transforms a set of correlated variables into a smaller set of uncorrelated variables called Principal Components, while retaining maximum possible variation in the data.
+BASIC IDEA OF PCA
+The main idea of PCA is:
+Many variables → Find important patterns → Create new components → Reduce dimensions
+
+33
+
+## Slide 34
+Principal Component Analysis
+WHY DO WE USE PCA?
+PCA is mainly used for:
+Dimension reduction
+Data visualization
+Removing redundancy
+Reducing multicollinearity
+Reducing noise
+Improving computational efficiency
+Simplifying machine learning models
+Finding hidden patterns in data
+34
+
+## Slide 35
+Principal Component Analysis
+There are several important terms that we need to understand.
+A. Original Variables
+These are the variables present in the original dataset.
+Example:
+X1 = AgeX2 = WeightX3 = HeightX4 = Blood PressureX5 = Heart Rate
+B. Principal Components
+Principal Components are newly created variables obtained from the original variables.
+
+35
+
+## Slide 36
+Principal Component Analysis
+They are represented as:
+PC1PC2PC3
+C. Variance
+Variance represents how much the data values differ from their mean.
+In PCA, variance is very important because PCA tries to preserve maximum variance.
+D. Eigenvalues
+Eigenvalues indicate how much variance is explained by each principal component.
+Higher eigenvalue = More information or variance explained.
+
+36
+
+## Slide 37
+Principal Component Analysis
+E. Eigenvectors
+Eigenvectors determine the direction of the principal components.
+They provide the weights or directions used to construct the principal components.
+MAIN OBJECTIVE OF PCA
+The main objective of PCA is:
+"To reduce the number of variables while retaining maximum possible information."
+In PCA, information is generally represented by variance.
+Therefore:
+Maximum Variance = Maximum Information Retained
+
+37
+
+## Slide 38
+Principal Component Analysis
+PCA Numerical Example:
+Step 1: Given data
+
+
+
+
+
+Our objective is to reduce two variables (X and Y) into one principal component (PC1).
+
+38
+Student
+X (Maths)
+Y (Science)
+A
+1
+1
+B
+2
+2
+C
+3
+3
+D
+4
+4
+
+## Slide 39
+Principal Component Analysis
+Step 2: Calculate the mean
+Formula:
+Mean = Sum of all observations / Number of observations
+Mean of X:
+Mean(X) = (1 + 2 + 3 + 4) / 4 = 10 / 4 = 2.5
+Mean of Y:
+Mean(Y) = (1 + 2 + 3 + 4) / 4 = 10 / 4 = 2.5
+
+39
+
+## Slide 40
+Principal Component Analysis
+Step 3: Calculate deviations from the mean
+Formula:
+Deviation = Original value − Mean
+
+40
+Student
+X − 2.5
+Y − 2.5
+A
+-1.5
+-1.5
+B
+-0.5
+-0.5
+C
+0.5
+0.5
+D
+1.5
+1.5
+
+## Slide 41
+Principal Component Analysis
+Step 4: Calculate the covariance matrix
+Formula for variance:
+Variance(X) = Sum of (X − Mean(X))² / (n − 1)
+Substitute values:
+Variance(X) = [(-1.5)² + (-0.5)² + (0.5)² + (1.5)²] / (4 − 1)
+Variance(X) = (2.25 + 0.25 + 0.25 + 2.25) / 3
+Variance(X) = 5 / 3
+Similarly, Variance(Y) = 5 / 3.
+
+41
+
+## Slide 42
+Principal Component Analysis
+Formula for covariance:
+Covariance(X,Y) = Sum of [(X − Mean(X)) × (Y − Mean(Y))] / (n − 1)
+Substitute values:
+Covariance(X,Y) = [(-1.5 × -1.5) + (-0.5 × -0.5) + (0.5 × 0.5) + (1.5 × 1.5)] / 3
+Covariance(X,Y) = (2.25 + 0.25 + 0.25 + 2.25) / 3 = 5 / 3
+Covariance matrix formula:
+C = [[Variance(X), Covariance(X,Y)], [Covariance(X,Y), Variance(Y)]]
+Therefore:
+C = [[5/3, 5/3], [5/3, 5/3]]
+42
+
+## Slide 43
+Principal Component Analysis
+Step 5: Calculate eigenvalues
+Formula:
+det(C − λI) = 0
+Here:
+C = covariance matrix
+λ = eigenvalue
+I = identity matrix, [[1,0],[0,1]]
+det = determinant
+First calculate C − λI:
+C − λI = [[5/3 − λ, 5/3], [5/3, 5/3 − λ]]
+43
+
+## Slide 44
+Principal Component Analysis
+Substitute into the eigenvalue equation:
+(5/3 − λ)(5/3 − λ) − (5/3 × 5/3) = 0
+Expand:
+25/9 − 10λ/3 + λ² − 25/9 = 0
+Simplify:
+λ² − 10λ/3 = 0
+Take λ common:
+λ(λ − 10/3) = 0
+Therefore:
+Eigenvalue 1: λ1 = 10/3
+Eigenvalue 2: λ2 = 0
+
+44
+
+## Slide 45
+Principal Component Analysis
+Step 6: Calculate eigenvectors
+Formula:
+(C − λI)v = 0
+Here, v = [x, y] is the eigenvector.
+A. Eigenvector for λ1 = 10/3
+Substitute λ = 10/3:
+C − λI = [[5/3 − 10/3, 5/3], [5/3, 5/3 − 10/3]]
+= [[−5/3, 5/3], [5/3, −5/3]]
+Multiply by eigenvector [x,y]:
+First row equation:
+(−5/3)x + (5/3)y = 0
+
+45
+
+## Slide 46
+Principal Component Analysis
+Multiply both sides by 3:
+−5x + 5y = 0
+Divide by 5:
+−x + y = 0
+Therefore:
+y = x
+Take x = 1, so y = 1.
+Eigenvector 1 = [1, 1]
+
+46
+
+## Slide 47
+Principal Component Analysis
+B. Eigenvector for λ2 = 0
+Substitute λ = 0:
+C − λI = [[5/3, 5/3], [5/3, 5/3]]
+First row equation:
+(5/3)x + (5/3)y = 0
+Multiply both sides by 3:
+5x + 5y = 0
+Divide by 5:
+x + y = 0
+Therefore: y = −x
+Take x = 1, so y = −1.
+Eigenvector 2 = [1, −1]
+
+47
+
+## Slide 48
+Principal Component Analysis
+Step 7: Calculate explained variance
+Formula:
+Explained Variance (%) = (Eigenvalue / Sum of all eigenvalues) × 100
+For PC1:
+= [(10/3) / ((10/3) + 0)] × 100
+= 100%
+For PC2:
+= [0 / ((10/3) + 0)] × 100
+= 0%
+
+48
+
+## Slide 49
+Principal Component Analysis
+Step 8: Calculate the principal component scores
+Formula:
+PC1 = (X − Mean(X)) × Eigenvector X + (Y − Mean(Y)) × Eigenvector Y
+For this example, use the normalized eigenvector [1/√2, 1/√2] if you want unit-length eigenvectors. For easier classroom arithmetic, we can use [1,1] without normalization.
+Therefore:
+PC1 = (X − 2.5) + (Y − 2.5)
+For Student A:
+PC1 = (1 − 2.5) + (1 − 2.5) = −3
+
+49
+
+## Slide 50
+Principal Component Analysis
+For Student B: PC1 = (2 − 2.5) + (2 − 2.5) = −1
+For Student C: PC1 = (3 − 2.5) + (3 − 2.5) = 1
+For Student D: PC1 = (4 − 2.5) + (4 − 2.5) = 3
+
+
+
+
+
+PCA reduces the two variables to one because X and Y contain exactly the same information in this dataset.
+
+50
+Student
+PC1 Score
+A
+-3
+B
+-1
+C
+1
+D
+3
+
+## Slide 51
+Principal Component Analysis
+PCA Numerical Example:
+
+51
+Student
+X
+Y
+A
+2
+1
+B
+4
+3
+C
+6
+5
+D
+8
+7
+
+## Slide 52
+Principal Component Analysis
+PCA Numerical Example:
+A dataset has the following covariance matrix:
+C = [4,0,0,2]
+Answer the following:
+Find the eigenvalues of the covariance matrix.
+Calculate the percentage of variance explained by each principal component.
+Explain how PCA helps in reducing dimensionality.
+
+52
+
+## Slide 53
+Principal Component Analysis
+Given:
+The covariance matrix of a dataset is:
+C = [4 0][0 2]
+1. Calculation of Eigenvalues
+Eigenvalues are calculated using the characteristic equation:
+|C - λI| = 0
+Substituting the covariance matrix:
+|4 - λ 	0     ||0 		2 - λ| 	= 0
+Expanding the determinant:
+53
+
+## Slide 54
+Principal Component Analysis
+(4 - λ)(2 - λ) = 0
+Therefore:
+4 - λ = 0 or 2 - λ = 0
+The eigenvalues are:
+λ1 = 4
+λ2 = 2
+Hence, the first principal component corresponds to eigenvalue 4, and the second principal component corresponds to eigenvalue 2.
+
+54
+
+## Slide 55
+Principal Component Analysis
+2. Calculation of Percentage of Variance Explained
+Formula:
+Percentage of Variance Explained = (Eigenvalue / Total Eigenvalues) × 100
+Total Variance = 4 + 2 = 6
+For Principal Component 1 (PC1):
+= (4 / 6) × 100
+= 66.67%
+For Principal Component 2 (PC2):
+= (2 / 6) × 100
+= 33.33%
+
+55
+
+## Slide 56
+Principal Component Analysis
+Result:
+
+
+
+
+
+
+3. Role of PCA in Dimensionality Reduction
+Principal Component Analysis (PCA) reduces the number of dimensions by transforming the original variables into new uncorrelated variables called principal components.
+
+
+56
+Principal Component
+Eigenvalue
+Variance Explained
+PC1
+4
+66.67%
+PC2
+2
+33.33%
+Total
+6
+100%
+
+## Slide 57
+Principal Component Analysis
+PC1 explains 66.67% of the total variance.
+PC2 explains 33.33% of the total variance.
+PC1 captures the maximum variance in the dataset.
+If only PC1 is retained, the dimensionality is reduced from 2 dimensions to 1 dimension.
+The reduced dataset retains 66.67% of the total variance, while 33.33% of the variance is lost.
+Conclusion:
+PCA helps reduce dimensionality by retaining the principal components that explain the maximum amount of variance. In this example, retaining only PC1 reduces the dataset from two dimensions to one dimension while preserving 66.67% of the total variance.
+
+57
+
+## Slide 58
+Principal Component Analysis
+5. Advantages
+No Multicollinearity: The output principal components are mathematically guaranteed to have a correlation.
+Information Preservation: Retains the maximum possible variance of the original features compared to any other linear reduction technique.
+Enhanced Visualization: Compresses high-dimensional datasets into 2D or 3D coordinate matrices, making visual data exploration possible.
+Reduces Storage and Compute: Decreases the storage footprint and accelerates downstream model training.
+
+58
+
+## Slide 59
+Principal Component Analysis
+6. Limitations
+Interpretability Deficit: Principal components are abstract mathematical directions. They cannot be easily named or mapped back to physical real-world concepts.
+Linearity Constraint: PCA can only find linear projections. If the data lies on a complex curved manifold (like a Swiss Roll), PCA will fail, and non-linear methods (like Kernel PCA or t-SNE) are required.
+Outlier Vulnerability: Since PCA utilizes mean centering and variance maximization, extreme outliers can heavily skew the direction of the eigenvectors, distorting the entire projection.
+59
+
+## Slide 60
+Principal Component Analysis
+7. Real-World Applications and Examples
+Real-World Application 1: Credit Risk Scorecard Modeling
+Explanation: Retail banks collect hundreds of behavioral and financial features for credit card holders (monthly spending, payment delays, debit ratios, utility bills, salary). Many of these are highly correlated, causing standard regression scorecard models to fail due to collinearity.
+Example: The bank applies PCA to these correlated credit features. It compresses 80 correlated variables into 5 orthogonal principal components. These 5 PCs are then used to build a highly stable logistic regression model that predicts loan default probability.
+60
+
+## Slide 61
+Principal Component Analysis
+Real-World Application 2: Hyperspectral Satellite Imaging
+Explanation: Hyperspectral cameras on satellites capture images across hundreds of distinct spectral bands (wavelengths) simultaneously. This results in massive, highly redundant image files where adjacent wavelengths capture virtually identical geographic reflections.
+Example: Satellites run PCA on-board to compress 200 spectral bands into 3 principal components. These 3 components capture over 95% of the total terrain variance and are combined to create standard RGB composite images for agricultural crop monitoring.
+61
+
+## Slide 62
+Selection Criteria for PCA & Communalities
+Selection Criteria for PCA & Communalities
+1. Introduction and Definition
+When applying PCA, we must answer a fundamental question: How many principal components should we keep? If we have 100 features, we obtain 100 principal components. Keeping too many defeats the purpose of dimension reduction, while keeping too few discards critical predictive signals.
+PCA Selection Criteria refers to the mathematical and heuristic rules (such as Kaiser's rule, the Scree plot, and Explained Variance thresholds) used to determine the optimal cutoff point.
+Communalities (h^2) represent the proportion of variance in each original variable that is successfully explained (retained) by the selected set of principal components or factors. It ranges from 0 to 1.
+62
+
+## Slide 63
+Selection Criteria for PCA & Communalities
+Minimum Communality Criteria is a quality gate. It dictates that every original variable must have a minimum communality after dimension reduction. 
+If a variable's communality falls below this threshold, it means the chosen set of components fails to capture its information, and we must either keep more components or re-examine that specific variable.
+63
+
+## Slide 64
+Selection Criteria for PCA & Communalities
+2. Why It Is Important / Needed
+Establishing clear mathematical rules for selecting components is critical to ensure model stability and data quality:
+Objective Decision-Making: Prevents analysts from arbitrarily guessing the number of components to keep, ensuring that the reduction process is statistically sound and repeatable.
+Information Integrity Protection: The Minimum Communality Criteria ensures that no single original variable is completely erased during compression. If we reduce 10 features to 2, but one critical feature has a communality of just $0.05$, any model trained on the reduced data will be completely blind to that feature's information.
+Overfitting and Complexity Management: Helps balance the trade-off between model simplicity (fewer components) and explanatory power (variance explained).
+64
+
+## Slide 65
+Selection Criteria for PCA & Communalities
+3. Simple Explanation (Analogies)
+Let us understand these selection rules using a Suitcase Packing Analogy:
+Imagine packing clothes for a vacation. You have 10 large, heavy items (original features) that you want to pack into a small suitcase. Since space is limited, you compress them into space-saving vacuum bags (principal components).
+The Scree Plot/Elbow Criterion: As you pack the most critical clothes (jackets, pants) first, your suitcase fills up quickly. Eventually, you are left with tiny accessories (socks, handkerchiefs) that add very little value to your trip. The "elbow" is the point where adding another vacuum bag gives you almost zero extra utility.
+65
+
+## Slide 66
+Selection Criteria for PCA & Communalities
+Communalities: Imagine you packed everything successfully, but when you inspect your clothes, you find that your favorite woolen sweater is completely squashed, damaged, and unwearable (communality is near 0). It lost its structure entirely.
+Minimum Communality Criteria: This rule states: "You can compress your bags as much as you want, but every single item of clothing must retain at least 50% of its original shape and utility when unpacked." If your sweater is destroyed, you must open the suitcase and give it more space (retaining more principal components).
+
+66
+
+## Slide 67
+Selection Criteria for PCA & Communalities
+5. Advantages
+Provides Quantitative Cutoffs: Eliminates subjective bias from the dimension reduction process.
+Protects Marginal Features: The Minimum Communality Criteria safeguards unique, low-variance features that are highly unique and informative.
+Optimizes Model Size: Helps find the absolute minimum number of features required for downstream modeling.
+67
+
+## Slide 68
+Selection Criteria for PCA & Communalities
+6. Limitations
+Kaiser Rule Limitations: In datasets with many variables, Kaiser's rule can retain too many components (e.g., keeping 30 components out of 100 features because their eigenvalues are 1.01).
+Subjectivity in Scree Plots: In some datasets, the scree plot does not exhibit a clean "elbow," leading to visual ambiguity and differing interpretations among analysts.
+Ignores Target Relationships: Since PCA is unsupervised, these selection criteria focus strictly on variance, completely ignoring whether a discarded low-variance component is highly correlated with our target label.
+68
+
+## Slide 69
+Selection Criteria for PCA & Communalities
+7. Real-World Applications and Examples
+Real-World Application 1: Customer Satisfaction Indexing
+Explanation: Marketing departments deploy large customer feedback surveys with 50 distinct questions. Many of these questions overlap. To construct a clean "Customer Satisfaction Index," analysts run PCA to compress these questions.
+Example: Using Scree plots and Kaiser's rule, analysts find that exactly 3 components should be kept, explaining 78% of the total survey variance. They apply the Minimum Communality Criteria to verify that no individual survey question has a communality h^2 < 0.50, ensuring that every question's feedback is fairly represented in the final index.
+69
+
+## Slide 70
+Selection Criteria for PCA & Communalities
+Real-World Application 2: Machine Vibration Monitoring
+Explanation: Industrial telemetry streams track temperature, pressure, acoustic emissions, and vibration across multiple axes for heavy turbines. To build an early warning system, engineers compress these features into a single health score.
+Example: Engineers run PCA and keep components capturing $85%$ cumulative variance. They check the communalities and discover that "Acoustic Noise" has a communality of just 0.22. Realizing the core components are blind to acoustic failures, they retain one more component, which pushes the acoustic communality to 0.68, preventing catastrophic turbine failures.
+70
+
+## Slide 71
+Selection Criteria for PCA & Communalities
+Factor Analysis (FA) & Factor Rotation
+1. Introduction and Definition
+While PCA is focused strictly on maximizing variance and compressing data, Factor Analysis (FA) is a latent-variable statistical modeling technique. It assumes that the observed, correlated variables in our dataset are merely reflections of a smaller number of unobserved, hidden variables called latent factors.
+Factor Rotation is a mathematical transformation applied to the factor loadings after extraction. The initial extracted factors are often highly complex, with variables loading moderately across multiple factors. Rotation shifts the coordinate axes of the factor space to achieve a simple structure—where each variable has a very high loading on exactly one factor and a near-zero loading on all other factors. This dramatically improves human interpretability.
+
+71
+
+## Slide 72
+Selection Criteria for PCA & Communalities
+2. Why It Is Important / Needed
+Factor Analysis and Factor Rotation are indispensable tools in research, psychology, and business analytics for several reasons:
+Uncovering Latent Constructs: Human beings possess attributes that cannot be measured directly with a single ruler. For example, you cannot measure "Intelligence," "Anxiety," "Brand Loyalty," or "Socioeconomic Status" directly. You can only measure them indirectly by asking a series of related questions. FA uncovers these hidden constructs mathematically.
+Simple Structure for Human Interpretability: Raw, unrotated factor loading matrices are a chaotic mess of moderate numbers. Factor rotation cleans up this complexity. It creates sharp contrasts, allowing managers and researchers to cleanly group and name the latent factors (e.g., naming Factor 1 "Analytical Competence" and Factor 2 "Emotional Intelligence").
+
+72
+
+## Slide 73
+Selection Criteria for PCA & Communalities
+Differentiating Shared Variance from Unique Noise: Unlike PCA (which assumes all variance in the dataset is important), FA explicitly separates common variance (shared covariance between features) from unique variance (independent noise or specific variance in individual features). This makes FA mathematically superior for theory-testing and structural discovery.
+
+73
+
+## Slide 74
+Selection Criteria for PCA & Communalities
+3. Simple Explanation (Analogies)
+Let us understand FA and Rotation using a Cooking and Taste Analogy:
+Imagine tasting 10 different dishes at a bakery: chocolate cake, vanilla pastry, strawberry tart, sugar cookies, salted caramel, lemon bars, dark chocolate truffles, etc. You rate each dish on how much you like it.
+Factor Analysis (Latent Drivers): You don't have 10 independent flavor receptors in your brain. Instead, your 10 dish ratings are driven by just 3 basic latent tastes (factors): Sweetness, Sourness, and Saltiness. FA uncovers these 3 latent tastes by analyzing how your 10 ratings correlate with each other.
+The Need for Rotation: When you first extract these factors, the mathematical coordinates might be messy. A lemon bar might load at $0.45$ on Sweetness and $0.55$ on Sourness, making it look like a confusing, muddy blur.
+
+74
+
+## Slide 75
+Selection Criteria for PCA & Communalities
+5. Advantages
+High Interpretability: Factor rotation yields clean, distinct groupings, allowing easy naming of latent variables.
+Theory-Driven Modeling: Excellent for verifying structural theories and psychological constructs.
+Separates Noise from Signal: Explicitly models unique variance and measurement errors ($e_j$), protecting the common factor structures from random noise.
+
+75
+
+## Slide 76
+Selection Criteria for PCA & Communalities
+6. Limitations
+Factor Naming Subjectivity: While FA groups variables mathematically, the analyst must decide what to name the factors. Two analysts can look at the same grouping and give them completely different names.
+Indeterminate Factor Scores: Unlike PCA (where scores are calculated directly via matrix multiplication), factor scores in FA cannot be computed exactly; they can only be estimated using approximation techniques (like regression-based Bartlett or Anderson-Rubin methods).
+Requires Large Datasets: FA is highly sensitive to sample size. If the dataset is small, the factor structures will be highly unstable and fail to replicate.
+
+76
+
+## Slide 77
+Comparison Table: PCA vs. Factor Analysis (FA)
+Parameter
+Principal Component Analysis (PCA)
+Factor Analysis (FA)
+Primary Goal
+Variance maximization and data compression.
+Explaining the covariance structure among variables.
+Model Type
+Unsupervised mathematical projection.
+Latent-variable statistical modeling.
+Variance Split
+Assumes all variance is common; ignores unique noise.
+Splits variance into Common (h^2) and Unique/Error.
+Component/Factor Interpretation
+PCs are linear combinations of original variables; hard to interpret.
+Latent factors cause the observed variables; highly interpretable after rotation.
+Rotations
+Rotation is not standard (destroys variance-maximizing order).
+Factor Rotation is mandatory to achieve a interpretable "simple structure".
+Score Calculation
+Exact scores calculated directly via $Y = XW$.
+Factor scores can only be estimated (not calculated exactly).
+Best For
+Preprocessing features for machine learning models.
+Theory validation, psychology, survey design, and consumer research.
+77
+
+
+## Slide 78
+DIMENSION REDUCTION METHODS
+78
+
+1. MINIMUM COMMUNALITY CRITERIA
+Meaning
+In Factor Analysis, communality represents the proportion of the variance of an observed variable that is explained by the common factors.
+In simple words:
+Communality tells us how much information about a particular variable is explained by the extracted factors.
+Formula
+Communality (h²) = Sum of the squared factor loadings of that variable across all retained factors.
+
+
+## Slide 79
+DIMENSION REDUCTION METHODS
+79
+
+Example
+Suppose we have two factors, F1 and F2, and the factor loadings for three variables are:
+
+
+
+
+Calculate the communality of each variable.
+For X1:
+h² = (0.80)² + (0.30)²
+
+
+Variable
+Factor 1
+Factor 2
+X1
+0.80
+0.30
+X2
+0.70
+0.40
+X3
+0.20
+0.30
+
+## Slide 80
+DIMENSION REDUCTION METHODS
+80
+
+h² = 0.64 + 0.09
+h² = 0.73
+For X2:
+h² = (0.70)² + (0.40)²
+h² = 0.49 + 0.16
+h² = 0.65
+For X3:
+h² = (0.20)² + (0.30)²
+h² = 0.04 + 0.09
+h² = 0.13
+
+## Slide 81
+DIMENSION REDUCTION METHODS
+81
+
+Final Results:
+
+
+
+
+Minimum Communality Criteria
+A minimum communality threshold is used to identify variables that are poorly represented by the extracted factors.
+
+
+Variable
+Communality
+X1
+0.73
+X2
+0.65
+X3
+0.13
+
+## Slide 82
+DIMENSION REDUCTION METHODS
+82
+
+A commonly used practical guideline is:
+Communality above 0.50: Generally well represented.
+Communality between 0.30 and 0.50: Moderately represented.
+Communality below 0.30: May be poorly represented.
+In our example:
+X1 = 0.73 – Well represented.
+X2 = 0.65 – Well represented.
+X3 = 0.13 – Poorly represented.
+
+## Slide 83
+DIMENSION REDUCTION METHODS
+83
+
+Therefore, X3 may be considered for removal or further investigation.
+Important: These are general guidelines, not universal rules. The decision also depends on sample size, research objectives and the importance of the variable.
+
+
+## Slide 84
+DIMENSION REDUCTION METHODS
+84
+
+FACTOR ANALYSIS
+Introduction
+Factor Analysis is a statistical technique used to identify hidden or underlying factors that explain relationships among multiple observed variables.
+In simple words:
+Factor Analysis reduces a large number of related variables into a smaller number of underlying factors.
+These factors are not directly measured. They are inferred from the relationships among observed variables.
+
+
+## Slide 85
+DIMENSION REDUCTION METHODS
+85
+
+Example
+Suppose a university conducts a student survey containing the following questions:
+Are you satisfied with teaching quality?
+Are you satisfied with classroom facilities?
+Are you satisfied with library facilities?
+Are you satisfied with examination arrangements?
+Are you satisfied with sports facilities?
+Are you satisfied with extracurricular activities?
+
+## Slide 86
+DIMENSION REDUCTION METHODS
+86
+
+Instead of analyzing all six variables separately, Factor Analysis may identify two underlying factors:
+Factor 1: Academic Satisfaction
+Teaching Quality
+Classroom Facilities
+Library Facilities
+Examination Arrangements
+Factor 2: Campus Life Satisfaction
+Sports Facilities
+Extracurricular Activities
+
+
+## Slide 87
+DIMENSION REDUCTION METHODS
+87
+
+Thus:
+6 observed variables → 2 underlying factors
+This makes the data easier to understand and interpret.
+Definition
+Factor Analysis is a statistical method used to identify a smaller number of underlying factors that explain the correlations among a larger set of observed variables.
+
+
+## Slide 88
+DIMENSION REDUCTION METHODS
+88
+
+Objectives of Factor Analysis
+Identify hidden factors in the data.
+Reduce a large number of variables into fewer factors.
+Understand relationships among variables.
+Identify groups of related variables.
+Simplify complex datasets.
+Support further statistical analysis.
+
+## Slide 89
+DIMENSION REDUCTION METHODS
+89
+
+Important Terms in Factor Analysis
+1. Observed Variables
+These are variables that can be directly measured or collected.
+Example:
+Height
+Weight
+Blood Pressure
+Heart Rate
+
+
+## Slide 90
+DIMENSION REDUCTION METHODS
+90
+
+2.Latent Factors
+These are hidden variables that cannot be directly measured but are inferred from observed variables.
+Example:
+A person's overall physical fitness may be represented by several observed measurements.
+3. Factor Loading
+Factor loading indicates the strength and direction of the relationship between an observed variable and a factor.
+
+
+## Slide 91
+DIMENSION REDUCTION METHODS
+91
+
+Example:
+
+
+
+
+Higher absolute factor loading generally indicates a stronger relationship with the factor.
+
+Variable
+Factor 1 Loading
+Teaching Quality
+0.85
+Classroom Facilities
+0.78
+Library Facilities
+0.82
+Sports Facilities
+0.15
+
+## Slide 92
+DIMENSION REDUCTION METHODS
+92
+
+4. Communality
+Communality represents the proportion of a variable's variance explained by the common factors.
+5. Uniqueness
+Uniqueness represents the proportion of a variable's variance that is not explained by the common factors.
+For a standardized variable:
+Uniqueness = 1 - Communality
+Example:
+If communality = 0.75
+Uniqueness = 1 - 0.75 = 0.25
+This means 75% of the variance is explained by common factors and 25% is not.
+
+
+## Slide 93
+DIMENSION REDUCTION METHODS
+93
+
+Steps Involved in Factor Analysis
+Step 1: Collect Data
+Collect data containing multiple observed variables.
+Step 2: Prepare the Data
+Check missing values, outliers and variable scales.
+Step 3: Check Correlation
+Examine whether variables are sufficiently correlated to justify factor analysis.
+Step 4: Extract Factors
+Apply a factor extraction method to identify underlying factors.
+
+
+## Slide 94
+DIMENSION REDUCTION METHODS
+94
+
+Step 5: Decide the Number of Factors
+Select an appropriate number of factors using methods such as:
+Eigenvalue criteria,Scree plot, Parallel analysis
+Cumulative explained variance
+Step 6: Apply Factor Rotation
+Rotate the factor solution if appropriate to improve interpretation.
+Step 7: Interpret Factors
+Study the factor loadings and assign meaningful names to the factors.
+
+## Slide 95
+DIMENSION REDUCTION METHODS
+95
+
+Applications of Factor Analysis
+Education: Identifying factors affecting student performance and satisfaction.
+Healthcare: Identifying underlying health-related patterns.
+Marketing: Identifying customer preferences.
+Psychology: Studying underlying behavioural characteristics.
+Banking: Identifying factors related to customer satisfaction.
+Human Resources: Studying employee satisfaction.
+
+
+## Slide 96
+DIMENSION REDUCTION METHODS
+96
+
+FACTOR ROTATION
+Factor Rotation is a technique used in Factor Analysis to make the extracted factors easier to interpret.
+Sometimes, after extracting factors, the factor loadings are difficult to understand because variables may have similar loadings across multiple factors.
+Factor Rotation changes the orientation of the factor axes to produce a clearer pattern of loadings.
+In simple words:
+Factor Rotation makes it easier to identify which variables belong to which factors.
+
+
+## Slide 97
+DIMENSION REDUCTION METHODS
+97
+
+Example
+Suppose a survey contains four variables:
+X1 = Teaching Quality
+X2 = Classroom Facilities
+X3 = Sports Facilities
+X4 = Cultural Activities
+After initial factor extraction, we obtain:
+Before Rotation
+
+
+## Slide 98
+DIMENSION REDUCTION METHODS
+98
+
+
+
+
+
+
+It is difficult to clearly identify which variable belongs to which factor because several variables have substantial loadings on both factors.
+After rotation, suppose we obtain:
+
+
+
+
+
+
+
+
+Variable
+Factor 1
+Factor 2
+X1
+0.70
+0.45
+X2
+0.65
+0.50
+X3
+0.55
+0.60
+X4
+0.50
+0.65
+
+## Slide 99
+DIMENSION REDUCTION METHODS
+99
+
+After Rotation:
+
+
+
+
+Now the interpretation becomes easier.
+Factor 1: Academic Facilities
+Teaching Quality
+Classroom Facilities
+
+
+Variable
+Factor 1
+Factor 2
+X1
+0.85
+0.10
+X2
+0.82
+0.15
+X3
+0.12
+0.84
+X4
+0.18
+0.80
+
+## Slide 100
+DIMENSION REDUCTION METHODS
+100
+
+Factor 2: Campus Activities
+Sports Facilities
+Cultural Activities
+Thus, Factor Rotation improves the clarity of factor interpretation.
+Types of Factor Rotation
+There are two major types of Factor Rotation.
+
+
+## Slide 101
+DIMENSION REDUCTION METHODS
+101
+
+1. Orthogonal Rotation
+Orthogonal rotation assumes that the extracted factors are uncorrelated with each other.
+Examples:
+Varimax
+Quartimax
+Equamax
+Varimax is one of the most commonly used orthogonal rotation methods.
+
+## Slide 102
+DIMENSION REDUCTION METHODS
+102
+
+2. Oblique Rotation
+Oblique rotation allows the extracted factors to be correlated with each other.
+Examples:
+Direct Oblimin
+Promax
+For example:
+Academic Satisfaction and Campus Satisfaction may be related. In such a situation, oblique rotation may be appropriate.
+
+
+## Slide 103
+DIMENSION REDUCTION METHODS
+103
+
+Orthogonal vs Oblique Rotation:
+
+
+
+
+
+Imp. 
+
+Orthogonal Rotation
+Oblique Rotation
+Factors remain uncorrelated
+Factors are allowed to be correlated
+Assumes correlation between factors is zero
+Allows correlation between factors
+Easier to interpret in some situations
+Useful when factors are related
+Example: Varimax
+Example: Promax
+
+## Slide 104
+DIMENSION REDUCTION METHODS
+104
+
+Advantages of Factor Rotation
+Makes factor interpretation easier.
+Produces a clearer factor-loading pattern.
+Helps identify which variables are associated with each factor.
+Improves the interpretability of extracted factors.
+Helps identify meaningful groups of variables.
+Important Point
+Factor Rotation generally changes the factor loadings and orientation of the factors, but it does not increase the total variance explained by the retained factors.
+
+## Slide 105
+Numericals
+105
+
+
+
+## Slide 106
+106
+Thank You!
+For any query/suggestions pls mail us at 
+sagar.pandya@medicaps.ac.in
+
+
+
+
+
+
+## Slide 107
+
